@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhishek Singh | Signal / Human</title>
+<meta name="claude:search" content="Portfolio website of Abhishek Singh, an aspiring data analyst. A scroll-driven 3D particle field over a flowing gradient reshapes itself for three projects: TV show clustering, a returns analysis pipeline and a recruitment database.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b16;--ink:#eef0fb;--dim:#b4b8d4;--mint:#9db0ff;--copper:#ffb4a6;--panel:rgba(10,11,22,.7);--line:#2a2e4a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0fb;--ink:#0a0b16;--dim:#464b6b;--mint:#3a49b8;--copper:#a8432f;--panel:rgba(238,240,251,.75);--line:#c9cce3;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef0fb;--ink:#0a0b16;--dim:#464b6b;--mint:#3a49b8;--copper:#a8432f;--panel:rgba(238,240,251,.75);--line:#c9cce3;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;gap:18px;padding:14px 6vw;background:var(--panel);overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:4}
+a{color:var(--mint);text-underline-offset:4px}nav a{color:var(--ink);text-decoration:none}
+nav button{margin-left:auto}
+main{position:relative;z-index:1}
+section{min-height:100vh;padding:12vh 6vw;display:flex;flex-direction:column;justify-content:center}
+.col{max-width:540px;display:grid;gap:18px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6vw,5rem)}h2{font-size:clamp(2rem,4vw,3rem)}
+p,li{color:var(--dim)}ul{padding-left:18px}
+button,.btn{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:9px 14px;border-radius:4px;cursor:pointer;text-decoration:none}
+button[aria-pressed="true"],.btn.main{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.box{border-left:2px solid var(--copper);padding-left:16px;min-height:5.5em}
+.big{font:700 2.4rem "Space Grotesk",sans-serif;color:var(--ink)}
+.mono,.bar span{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.bar{display:grid;grid-template-columns:8.5em 1fr 4.5em;gap:10px;align-items:center}
+.bar b{height:10px;background:var(--copper);display:block;transform-origin:left}
+.in .bar b{animation:g 1.1s ease-out}@keyframes g{from{transform:scaleX(0)}}
+.wide{max-width:900px;display:grid;gap:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--line);padding-top:16px}
+.pair b{color:var(--ink);display:block}
+.solid{background:var(--panel)}
+@media(max-width:800px){section{padding:8vh 5vw}.col{background:var(--panel);padding:20px;margin:42vh -2vw 0;border-radius:8px}.pair{grid-template-columns:1fr;gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in .bar b{animation:none}}
+.col,.wide{background:var(--panel);padding:24px;border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.solid{background:none}
+body::after{content:"";position:fixed;left:0;top:env(safe-area-inset-top,0px);width:100%;height:2px;z-index:5;transform-origin:left;transform:scaleX(var(--pr,0));background:linear-gradient(90deg,var(--mint),var(--copper))}
+h2{background:linear-gradient(100deg,var(--mint),var(--copper),var(--mint)) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sw 6s linear infinite}@keyframes sw{to{background-position:200%}}
+.w{display:inline-block}.w i{display:inline-block;font-style:normal;color:color-mix(in srgb,var(--copper) var(--p),var(--mint));animation:fl 1s var(--d) both cubic-bezier(.2,.8,.2,1)}@keyframes fl{from{opacity:0;transform:perspective(500px) translateY(60px) rotateX(-90deg) rotate(15deg);filter:blur(10px)}}
+.btn{transition:translate .2s,box-shadow .2s}.btn:hover{translate:0 -3px;box-shadow:0 8px 24px #9db0ff55}
+@media(prefers-reduced-motion:reduce){h2,.w i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><button id="pause" aria-pressed="false">Pause motion</button></nav>
+<main>
+<section data-shape="0"><div class="col">
+<p>Abhishek Singh, aspiring data analyst</p>
+<h1>I find patterns in data, and meaning in the patterns.</h1>
+<p>Machine learning, Generative AI and behavioural insight, from a background in organisational psychology.</p>
+<div class="row"><a class="btn main" href="#work">See my work</a><a class="btn" data-link="github">GitHub</a><a class="btn" data-link="linkedin">LinkedIn</a></div>
+</div></section>
+
+<section id="work" data-shape="2"><div class="col">
+<h2>Netflix-style intelligence</h2>
+<p>2,408 TV shows segmented into five groups with K-Means on five scaled features: seasons, release year, maturity level, genre tags and countries. Scaling stopped release year from dominating distance.</p>
+<div class="row" id="clusters"><button aria-pressed="true" data-c="-1">All five</button><button aria-pressed="false" data-c="0">Kids-oriented</button><button aria-pressed="false" data-c="1">Multi-country</button></div>
+<div class="box" id="cinfo" aria-live="polite"></div>
+<p class="mono">Point layout is illustrative, not model coordinates. Clustering groups similar records. It does not predict quality or audience behaviour.</p>
+<a data-link="netflix">View the clustering code</a>
+</div></section>
+
+<section data-shape="3"><div class="col">
+<h2>Mamaearth returns and growth intelligence</h2>
+<p>SQLite schema and 9 SQL reports, then Python cleaning and hypothesis testing, then a Gemini narrative layer with an offline fallback. The AI explains verified figures; SQL and Python calculate them.</p>
+<div class="row" id="rev"><button aria-pressed="false" data-v="INR 99,860.20" data-t="Reported revenue, with 5 double-submitted orders.">Before cleaning</button><button aria-pressed="true" data-v="INR 97,358.30" data-t="Reconciled revenue, 5 duplicates removed.">After cleaning</button></div>
+<div class="box" aria-live="polite"><div class="big" id="rv">INR 97,358.30</div><p id="rt">Reconciled revenue, 5 duplicates removed.</p></div>
+<h3>Return rate</h3>
+<div class="bar"><span>COD, tier-2</span><div><b style="width:54.55%"></b></div><span>54.55%</span></div>
+<div class="bar"><span>COD</span><div><b style="width:44.44%"></b></div><span>44.44%</span></div>
+<div class="bar"><span>All orders</span><div><b style="width:25.14%"></b></div><span>25.14%</span></div>
+<div class="bar"><span>Prepaid</span><div><b style="width:16.53%"></b></div><span>16.53%</span></div>
+<p>Two bulk orders had inflated January. March 2026 was the true peak month.</p>
+<a data-link="mamaearth">View the pipeline code</a>
+</div></section>
+
+<section data-shape="4"><div class="col">
+<h2>Recruitment database and candidate tracker</h2>
+<p>Built at GIST on Supabase (PostgreSQL). It centralised candidate records, replaced manual tracking and reduced duplicate outreach.</p>
+<div class="row" id="stages"><button aria-pressed="true" data-t="One central record per candidate.">Record</button><button aria-pressed="false" data-t="Sourcing status shows who has already been contacted.">Sourcing</button><button aria-pressed="false" data-t="Interview stage is visible in one place.">Interview</button><button aria-pressed="false" data-t="Follow-ups are tracked against the record.">Follow-up</button></div>
+<div class="box" aria-live="polite"><p class="mono">Demo candidate 001 (fictional)</p><p id="st">One central record per candidate.</p></div>
+</div></section>
+
+<section id="approach" class="solid"><div class="wide">
+<h2>Metric and meaning</h2>
+<p>A number is where the question starts. Psychology helps me read what it can and cannot say.</p>
+<div class="pair"><div><b>Stage progression</b><p>How far candidates move through a pipeline.</p></div><div><b>What it can’t tell you</b><p>Candidate quality or behavioural fit on its own.</p></div></div>
+<div class="pair"><div><b>Return rate by payment method</b><p>COD orders come back more often than prepaid.</p></div><div><b>What still needs asking</b><p>Why buyers return them. The rate alone doesn’t show the reason.</p></div></div>
+<div class="pair"><div><b>A cluster of 530 shows</b><p>66.4% are tagged Kids’ TV.</p></div><div><b>What it doesn’t mean</b><p>That all 530 suit children. It is a list to review.</p></div></div>
+</div></section>
+
+<section id="experience" class="solid"><div class="wide">
+<h2>Experience</h2>
+<h3>HR Recruiter, GIST (Global Incorporation for Staffing and Training)</h3>
+<p>February 2026 to present</p>
+<ul><li>Screened and shortlisted profiles against defined role criteria in a high-volume pipeline.</li><li>Built trackers and used pipeline data to prioritise sourcing channels and update hiring managers.</li><li>Turned job requirements into measurable screening criteria with hiring managers, cutting time-to-shortlist.</li><li>Applied organisational psychology to assess behavioural fit.</li></ul>
+</div></section>
+
+<section id="about" class="solid"><div class="wide">
+<h2>Toolkit and education</h2>
+<div class="pair"><div><b>Data</b><p>Python, SQL, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Excel, Google Sheets, Supabase</p></div><div><b>Generative and agentic AI</b><p>Prompt engineering, LLM APIs, LangChain, CrewAI</p></div></div>
+<div class="pair"><div><b>Data Analytics with AI and Gen AI</b><p>E&amp;ICT Academy, IIT Roorkee with Masai School, April to December 2026</p></div><div><b>MA Psychology (Organisational)</b><p>Pursuing. Also holds a Bachelor of Arts.</p></div></div>
+</div></section>
+
+<section id="contact" class="solid"><div class="wide">
+<h2>Looking for a data analyst who reads people too?</h2>
+<div class="row"><a class="btn main" data-link="email">Email me</a><a class="btn" data-link="linkedin">LinkedIn</a><a class="btn" data-link="github">GitHub</a><a class="btn" data-link="resume">Résumé</a></div>
+<p class="mono" id="mail"></p>
+</div></section>
+</main>
+<script>
+// Edit your links here. Add a résumé URL to show its button.
+const LINKS={github:"https://github.com/heyabhiwork",linkedin:"https://www.linkedin.com/in/abhishek-singh-39b33238a",email:"heyabhi.work@gmail.com",resume:"",netflix:"https://github.com/heyabhiwork/Netflix-Style-Intelligence-Group-TV-Shows-Using-Unsupervised-Learning",mamaearth:"https://github.com/heyabhiwork/mamaearth-returns-pipeline"};
+const $=s=>document.querySelectorAll(s),id=s=>document.getElementById(s);
+$('[data-link]').forEach(a=>{const k=a.dataset.link,u=LINKS[k];if(!u){a.remove();return}a.href=k==='email'?'mailto:'+u:u;if(k!=='email'){a.target='_blank';a.rel='noopener'}});
+id('mail').textContent=LINKS.email;
+let pick=-1,dirty=true;
+const info={"-1":"Five segments. Choose one to isolate it in the field. K-Means was compared with Ward hierarchical clustering.","0":"530 shows, 66.4% tagged Kids’ TV. Recommended for child-friendly catalogue review.","1":"Ward hierarchical clustering matched 65 of 66 shows in this group."};
+function group(box,fn){$('#'+box+' button').forEach(b=>b.onclick=()=>{$('#'+box+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset);dirty=true})}
+group('clusters',d=>{pick=+d.c;id('cinfo').textContent=info[d.c]});id('cinfo').textContent=info[-1];
+group('rev',d=>{id('rv').textContent=d.v;id('rt').textContent=d.t});
+let stage=0;group('stages',d=>{id('st').textContent=d.t;stage=['Record','Sourcing','Interview','Follow-up'].findIndex((n,i)=>$('#stages button')[i].getAttribute('aria-pressed')==='true')});
+new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.3}).observe($('section')[2]);
+
+let paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pb=id('pause');pb.setAttribute('aria-pressed',paused);pb.onclick=()=>{paused=!paused;pb.setAttribute('aria-pressed',paused);dirty=true};
+const h1=document.querySelector('h1'),words=h1.textContent.split(' ');let n=0;const total=words.join('').length;
+h1.setAttribute('aria-label',h1.textContent);
+h1.innerHTML=words.map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>`<i style="--d:${n*25}ms;--p:${n++/total*100}%">${c}</i>`).join('')+'</span>').join(' ');
+
+const cv=id('c'),gl=cv.getContext('webgl');
+const mk=(v,f)=>{const p=gl.createProgram();[[35633,v],[35632,f]].forEach(([y,c])=>{const o=gl.createShader(y);gl.shaderSource(o,c);gl.compileShader(o);gl.attachShader(p,o)});gl.linkProgram(p);return p};
+const buf=a=>{const b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,new Float32Array(a),35044);return b};
+const use=(p,b,size,u)=>{gl.useProgram(p);gl.bindBuffer(34962,b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,size,5126,false,0,0);for(const k in u){const l=gl.getUniformLocation(p,k);Array.isArray(u[k])?gl.uniform2f(l,...u[k]):gl.uniform1f(l,u[k])}};
+let bg,pts,tri,dots,N;
+if(gl){
+bg=mk('attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}',`precision mediump float;uniform vec2 r;uniform float t,s,L;
+void main(){vec2 p=(gl_FragCoord.xy*2.-r)/r.y;
+for(float i=1.;i<5.;i++)p+=.45/i*vec2(sin(i*p.y+t*.3+s*1.4),cos(i*p.x+t*.23-s));
+vec3 c=mix(vec3(.039,.043,.086),vec3(.933,.941,.984),L);
+c=mix(c,mix(vec3(.15,.19,.46),vec3(.74,.79,1.),L),smoothstep(-.2,1.,sin(p.x+p.y*.5))*.75);
+c=mix(c,mix(vec3(.37,.16,.30),vec3(1.,.82,.78),L),smoothstep(.1,1.,cos(p.y-p.x*.7+s))*.6);
+c+=(1.-2.*L)*.06*smoothstep(.95,1.,abs(sin(p.x*6.+p.y*4.)));
+gl_FragColor=vec4(c,1.);}`);
+pts=mk(`attribute float i;uniform float t,s,m,A,B,n,pk,pt,dp,L,V,D;uniform vec2 r,o,mo;varying vec3 k;varying float al;
+#define h(x) fract(sin(i*x)*43758.5453)
+vec3 sh(float S){float a=h(12.98),b=h(78.23),c=h(37.71),u=a*6.2832;
+if(S<.5){float y=1.-2.*b,q=sqrt(1.-y*y);return vec3(cos(u)*q,y,sin(u)*q)*(1.+.18*sin(7.*y+t*2.+u*3.));}
+if(S<1.5){float g=mod(i,5.),v=g*1.2566+t*.2,y=1.-2.*b,q=sqrt(1.-y*y);return vec3(cos(v),sin(g*2.1+t*.5)*.4,sin(v))*1.05+vec3(cos(u+t)*q,y,sin(u+t)*q)*.38*pow(c,.4);}
+if(S<2.5){float q=fract(a+t*.06),l=mod(i,3.)-1.,f=max(0.,1.-q*1.5);return vec3(q*3.2-1.6,l*f*.9+sin(q*9.-t*2.+l)*.14+(b-.5)*.12,cos(q*7.+l*2.+t)*f*.6+(c-.5)*.12);}
+if(S<3.5){float y=a*2.6-1.3,v=y*4.+t*.7+mod(i,2.)*3.1416;if(b<.2){y=floor(y*8.)/8.;v=y*4.+t*.7;return vec3(cos(v)*(c*1.4-.7),y,sin(v)*(c*1.4-.7));}return vec3(cos(v)*.7,y,sin(v)*.7)+(vec3(c,h(5.3),b)-.5)*.08;}
+float v=u+t*.08,R=.8+.35*cos(3.*v);return vec3(R*cos(2.*v),.45*sin(3.*v),R*sin(2.*v))*1.15+(vec3(b,c,h(5.3))-.5)*.22;}
+void main(){float e=smoothstep(0.,1.,clamp(m*1.6-h(3.1)*.6,0.,1.));vec3 p=mix(sh(A),sh(B),e);
+p+=(vec3(h(1.7),h(2.9),h(4.1))-.5)*sin(e*3.1416)*1.5;p.x+=sin(p.y*7.+t*5.)*V;
+float y=t*.14+s*1.7+mo.x*.8,x=.25+mo.y*.5;p.xz=mat2(cos(y),sin(y),-sin(y),cos(y))*p.xz;p.yz=mat2(cos(x),sin(x),-sin(x),cos(x))*p.yz;
+float z=3.6-p.z;gl_Position=vec4(o+p.xy*n*3./z*vec2(r.y/r.x,1.),0.,1.);gl_PointSize=D*(1.5+3.*pow(h(9.1),3.))*3.2/z;
+float cur=m<.5?A:B;al=dp;
+if(cur>.5&&cur<1.5&&pk>-.5&&abs(mod(i,5.)-pk)>.5)al*=.08;
+if(cur>2.5&&cur<3.5&&abs(floor((1.-h(12.98))*4.)-pt)>.5)al*=.2;
+k=mix(vec3(.62,.69,1.),vec3(1.,.71,.65),smoothstep(-1.,1.,p.y+p.x*.5))*(1.-.45*L);}`,'precision mediump float;varying vec3 k;varying float al;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(k,al*smoothstep(.5,.05,d));}');
+tri=buf([-1,-1,3,-1,-1,3]);N=innerWidth<800?7000:16000;dots=buf(Array.from({length:N},(_,i)=>i));}
+
+const secs=[...$('section')],shapes=[0,1,2,3,4,0,1,4],panels=$('.col,.wide');
+let t=0,S=0,V=0,dp=1,tx=0,ty=0,mx=0,my=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+addEventListener('scroll',()=>dirty=true,{passive:true});addEventListener('resize',()=>dirty=true);
+function draw(){const W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,1.5);
+let k=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<H*.75)k=i});
+const m=k?Math.min(1,Math.max(0,(H*.75-secs[k].getBoundingClientRect().top)/(H*.6))):0,target=scrollY/H;
+V+=(Math.min(.25,Math.abs(target-S)*.3)-V)*.1;S=paused?target:S+(target-S)*.08;
+mx+=(tx-mx)*.05;my+=(ty-my)*.05;dp+=((k>3?.35:1)-dp)*.08;
+document.body.style.setProperty('--pr',scrollY/Math.max(1,document.documentElement.scrollHeight-H));
+panels.forEach(e=>{if(paused||W<800){e.style.transform='';return}const b=e.getBoundingClientRect(),d=Math.max(-.6,Math.min(.6,(b.top+b.height/2-H/2)/H));e.style.transform=`perspective(1100px) rotateX(${d*9}deg) rotateY(${mx*6}deg) translateX(${Math.abs(d)*-30}px)`});
+if(!gl)return;
+if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height)}
+const L=getComputedStyle(document.documentElement).colorScheme.includes('light')?1:0,r=[cv.width,cv.height],mob=W<800;
+gl.disable(3042);use(bg,tri,2,{r,t,s:S,L});gl.drawArrays(4,0,3);
+gl.enable(3042);gl.blendFunc(770,L?771:1);
+use(pts,dots,1,{r,t,s:S,L,m,A:shapes[Math.max(0,k-1)],B:shapes[k],n:Math.min(.55,.65*W/H),o:mob?[0,.38]:[.45,0],mo:[mx,my],pk:pick,pt:stage,dp,D,V:paused?0:V});
+gl.drawArrays(0,0,N)}
+(function loop(){if(!paused)t+=.016;if(!paused||dirty){dirty=false;draw()}requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
